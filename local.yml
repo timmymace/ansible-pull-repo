@@ -39,6 +39,10 @@
        group: root
        mode: "0440"
        validate: "visudo -cf %s"
+       
+   - name: Display date time facts
+     ansible.builtin.debug:
+       var: ansible_facts['date_time']
 
    - name: Write a message of the day
      ansible.builtin.copy:
@@ -46,7 +50,7 @@
          **********
          {{ ansible_facts['hostname'] }} is managed by ansible-pull
          {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}
-         Last applied: {{ ansible_facts['date_time']['.iso8601'] }}
+         Last applied: {{ ansible_facts['date_time']['iso8601'] }}
          **********
        dest: /etc/motd
        owner: root
