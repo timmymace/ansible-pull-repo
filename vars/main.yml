@@ -1,8 +1,8 @@
 ---
 
-admin_user: admin
+admin_user: timmy
 
-admin_group: wheel
+wheel_group: wheel
 
 ansible_pull_repo: "https://github.com/timmymace/ansible-pull-tutorial.git"
 
