@@ -1,7 +1,7 @@
 ---
 
 - name: Basic system setup
-  hosts: all
+  hosts: precision
   connection: local
   become: true
 
@@ -32,7 +32,7 @@
 
    - name: Allow the admin group access to sudo without a password
      ansible.builtin.copy:
-       content: "%{{ admin_group }} ALL=(ALL) NOPASSWD: ALL\n"
+       content: "%{{ wheel_group }} ALL=(ALL) NOPASSWD: ALL\n"
        dest: /etc/sudoers.d/99-ansible
        owner: root
        group: root
@@ -63,5 +63,5 @@
        name: ansible-pull
        user: root
        minute: "*/30"
-       job: "/usr/bin/ansible-pull -o -U {{ ansible_pull_repo }} >> /var/log/ansible-pull.log"
+       job: "/usr/sbin/ansible-pull -o -U {{ ansible_pull_repo }} >> /var/log/ansible-pull.log"
        cron_file: ansible-pull
