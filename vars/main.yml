@@ -6,7 +6,7 @@ wheel_group: wheel
 
 ansible_pull_repo: "https://github.com/timmymace/ansible-pull-tutorial.git"
 
-managed_service: ssh
+managed_service: sshd
 
 packages:
   - curl
