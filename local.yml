@@ -1,7 +1,7 @@
 ---
 
 - name: Basic system setup
-  hosts: precision
+  hosts: localhost
   connection: local
   become: true
 
