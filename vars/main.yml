@@ -13,5 +13,6 @@ packages:
   - tmux
   - vim
   - wget
+  - fapolicyd
 
 system_timezone: America/Phoenix
